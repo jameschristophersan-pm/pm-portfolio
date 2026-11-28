@@ -13,6 +13,12 @@ const origin = Astro.site?.toString().replace(/\/$/, "") || "https://jameschrist
 const assetBase = base.endsWith("/") ? base : `${base}/`;
 const canonical = `${origin}${Astro.url.pathname}`;
 const ogImage = `${origin}${assetBase}og.png`;
+const pathname = Astro.url.pathname;
+const currentSection = pathname.includes("/experience")
+  ? "experience"
+  : pathname.includes("/education")
+    ? "education"
+    : "projects";
 ---
 
 <!doctype html>
@@ -34,18 +40,55 @@ const ogImage = `${origin}${assetBase}og.png`;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href={assetBase}>{profile.name}</a>
-      <nav aria-label="Main navigation">
-        <a href={`${assetBase}#selected-work`}>Projects</a>
-        <a href={`${assetBase}experience/`}>Experience</a>
-        <a href={`${assetBase}education/`}>Education</a>
-        <a href={`mailto:${profile.email}`}>Email</a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-      </nav>
+    <header class="site-header" id="site-header">
+      <div class="nav-inner">
+        <a class="brand" href={assetBase}>{profile.name}</a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          &#9776;
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href={`${assetBase}#selected-work`} aria-current={currentSection === "projects" ? "page" : undefined}>Projects</a>
+          <a href={`${assetBase}experience/`} aria-current={currentSection === "experience" ? "page" : undefined}>Experience</a>
+          <a href={`${assetBase}education/`} aria-current={currentSection === "education" ? "page" : undefined}>Education</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
+      </div>
     </header>
     <main>
       <slot />
     </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>James Christopher Santoso · Product Management Portfolio</span>
+        <span class="footer-links">
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        </span>
+      </div>
+    </footer>
+    <script>
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("nav-toggle");
+      if (header && toggle) {
+        toggle.addEventListener("click", () => {
+          const open = header.classList.toggle("nav-open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+        header.querySelectorAll("#site-nav a").forEach((link) => {
+          link.addEventListener("click", () => {
+            header.classList.remove("nav-open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    </script>
   </body>
 </html>

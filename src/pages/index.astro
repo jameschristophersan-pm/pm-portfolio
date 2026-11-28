@@ -1,5 +1,4 @@
 ---
-import CaseExplorer from "../components/CaseExplorer.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile, publicSafetyNote } from "../data/profile";
 
@@ -7,30 +6,94 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 const pageTitle = `${profile.name} | Product Manager Portfolio`;
 const pageDescription =
   "Product management portfolio focused on commerce, zero-to-one product work, and cross-functional execution.";
+
+const slides = [
+  {
+    eyebrow: "ruparupa · WhatsApp Commerce",
+    headline: "I turn chats into checkouts.",
+    lede: "Product manager building commerce products from ambiguity to launch. Previously at ruparupa, where I led Indonesia's first WhatsApp Commerce pilot, meeting customers inside the app they already use every day.",
+    metricValue: "37%",
+    metricLabel: "lower cost per purchase",
+    ctaLabel: "Read WhatsApp Commerce",
+    ctaHref: `${base}case-studies/whatsapp-commerce/`,
+  },
+  {
+    eyebrow: "StreetFluent · Founder",
+    headline: "Live in Beijing without a VPN.",
+    lede: "Building a translator-first app for learning Chinese in Beijing, where translation becomes the words you practice.",
+    metricValue: "30+ early users",
+    metricLabel: "active users using it for daily life",
+    ctaLabel: "Read StreetFluent",
+    ctaHref: `${base}case-studies/street-fluent/`,
+  },
+  {
+    eyebrow: "ruparupa · Purchase With Purchase Promo",
+    headline: "One Promo ID. Every SKU they could choose.",
+    lede: "Designing a PWP promotion system that supported multiple promotional SKUs under one Promo ID, and launched in time for the 12.12 double-date campaign.",
+    metricValue: "IDR 81M",
+    metricLabel: "in revenue in the first 12 hours",
+    ctaLabel: "Read Purchase With Purchase Promo",
+    ctaHref: `${base}case-studies/purchase-with-purchase-promo/`,
+  },
+  {
+    eyebrow: "ruparupa · Sync POS Promo",
+    headline: "Two hours a day, handed back.",
+    lede: "Automating offline promotion synchronisation, so the Merchandising team no longer had to recreate store promos by hand every day.",
+    metricValue: "2 hrs a day",
+    metricLabel: "of manual promo work automated",
+    ctaLabel: "Read Sync POS Promo",
+    ctaHref: `${base}case-studies/sync-pos-promo/`,
+  },
+  {
+    eyebrow: "Qasir · Brand Logo",
+    headline: "Receipts merchants wanted to make their own.",
+    lede: "Using revenue patterns and merchant interviews to prioritise receipt branding as a premium feature at Qasir.",
+    metricValue: "~20%",
+    metricLabel: "of total premium-feature revenue within three months",
+    ctaLabel: "Read Brand Logo",
+    ctaHref: `${base}case-studies/brand-logo/`,
+  },
+];
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
-  <section class="hero">
-    <div class="hero-intro">
-      <p class="eyebrow">Product Management Portfolio</p>
-      <h1>{profile.name}</h1>
-    </div>
-    <div class="hero-copy">
-      <p class="hero-positioning">{profile.headline}</p>
-      <p class="lead">{profile.summary}</p>
-      <div class="proof-strip" aria-label="Portfolio strengths">
-        <span>Conversational commerce</span>
-        <span>Integration PM</span>
-        <span>Cross-functional delivery</span>
+  <section class="hero-home">
+    <div class="hero-carousel" id="hero-carousel">
+      <div class="hero-slides">
+        {slides.map((slide, index) => (
+          <article class={`hero-slide${index === 0 ? " is-active" : ""}`} data-index={index} data-cta-label={slide.ctaLabel} data-cta-href={slide.ctaHref}>
+            <p class="eyebrow">{slide.eyebrow}</p>
+            <h1 class="hero-headline">{slide.headline}</h1>
+            <p class="hero-lede">{slide.lede}</p>
+            <div class="hero-metric">
+              <div class="hero-metric-value">{slide.metricValue}</div>
+              <div class="hero-metric-label">{slide.metricLabel}</div>
+            </div>
+          </article>
+        ))}
       </div>
       <div class="cta-row">
-        <a class="button primary" href={`mailto:${profile.email}`}>Email me</a>
-        <a class="button secondary" href={profile.linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
+        <a class="button primary" id="hero-cta" href={slides[0].ctaHref}>{slides[0].ctaLabel}</a>
+        <a class="hero-touch-link" href={`mailto:${profile.email}`}>Get in touch ›</a>
       </div>
+      <div class="hero-controls">
+        <button class="hero-arrow" id="hero-prev" type="button" aria-label="Previous case study">‹</button>
+        <div class="hero-dots" role="tablist" aria-label="Choose a case study">
+          {slides.map((slide, index) => (
+            <button
+              class={`hero-dot${index === 0 ? " is-active" : ""}`}
+              type="button"
+              role="tab"
+              aria-label={`Go to slide ${index + 1}: ${slide.headline}`}
+              data-index={index}
+            />
+          ))}
+        </div>
+        <button class="hero-arrow" id="hero-next" type="button" aria-label="Next case study">›</button>
+      </div>
+      <div class="hero-progress" aria-hidden="true"><span class="hero-progress-fill" id="hero-progress-fill"></span></div>
+      <p class="hero-proof">Conversational commerce · Integration PM · Cross-functional delivery</p>
     </div>
-    <aside class="hero-panel" aria-label="Explore my product decisions">
-      <CaseExplorer />
-    </aside>
   </section>
 
   <section class="section" id="selected-work">
@@ -39,58 +102,130 @@ const pageDescription =
       <h2>Case Studies</h2>
     </div>
     <div class="case-list">
-      <article class="case-card">
-        <div>
-          <p class="case-meta">ruparupa · Product Manager · Building 0-to-1 product</p>
-          <h3>WhatsApp Commerce</h3>
-          <p>
-            Exploring whether e-commerce could move from a website into a conversation through WhatsApp,
-            ruparupa commerce capabilities, Gupshup, and Meta.
-          </p>
-        </div>
-        <a class="button text" href={`${base}case-studies/whatsapp-commerce/`}>Read case study</a>
-      </article>
-      <article class="case-card">
-        <div>
-          <p class="case-meta">ruparupa · Product Manager · Product expansion</p>
-          <h3>Purchase With Purchase Promo</h3>
-          <p>
-            Designing a PWP promotion system that supported multiple promotional SKUs under one Promo ID and
-            launched in time for the 12.12 double-date campaign.
-          </p>
-        </div>
-        <a class="button text" href={`${base}case-studies/purchase-with-purchase-promo/`}>Read case study</a>
-      </article>
-      <article class="case-card">
-        <div>
-          <p class="case-meta">ruparupa · Product Manager · Cost efficiency</p>
-          <h3>Sync POS Promo</h3>
-          <p>Automating offline promotion synchronization to eliminate two hours of daily manual work for the Merchandising team.</p>
-        </div>
-        <a class="button text" href={`${base}case-studies/sync-pos-promo/`}>Read case study</a>
-      </article>
-      <article class="case-card">
-        <div>
-          <p class="case-meta">Qasir · Associate Product Manager · Product expansion</p>
-          <h3>Brand Logo</h3>
-          <p>Using revenue patterns and merchant interviews to prioritize receipt branding as a premium feature.</p>
-        </div>
-        <a class="button text" href={`${base}case-studies/brand-logo/`}>Read case study</a>
-      </article>
-      <article class="case-card">
-        <div>
-          <p class="case-meta">StreetFluent · Founder · Solve my own problem</p>
-          <h3>StreetFluent</h3>
-          <p>
-            Building a translator-first app for learning Chinese in Beijing, where translation becomes the words you practice.
-          </p>
-        </div>
-        <a class="button text" href={`${base}case-studies/street-fluent/`}>Read case study</a>
-      </article>
+      <a class="case-row" href={`${base}case-studies/whatsapp-commerce/`}>
+        <p class="case-meta">ruparupa · Product Manager · Building 0-to-1 product</p>
+        <h3 class="case-title">WhatsApp Commerce</h3>
+        <p class="case-desc">
+          Exploring whether e-commerce could move from a website into a conversation through WhatsApp,
+          ruparupa commerce capabilities, Gupshup, and Meta.
+        </p>
+        <span class="case-link">Read case study ›</span>
+      </a>
+      <a class="case-row" href={`${base}case-studies/street-fluent/`}>
+        <p class="case-meta">StreetFluent · Founder · Solve my own problem</p>
+        <h3 class="case-title">StreetFluent</h3>
+        <p class="case-desc">
+          Building a translator-first app for learning Chinese in Beijing, where translation becomes the words you practice.
+        </p>
+        <span class="case-link">Read case study ›</span>
+      </a>
+      <a class="case-row" href={`${base}case-studies/purchase-with-purchase-promo/`}>
+        <p class="case-meta">ruparupa · Product Manager · Product expansion</p>
+        <h3 class="case-title">Purchase With Purchase Promo</h3>
+        <p class="case-desc">
+          Designing a PWP promotion system that supported multiple promotional SKUs under one Promo ID and
+          launched in time for the 12.12 double-date campaign.
+        </p>
+        <span class="case-link">Read case study ›</span>
+      </a>
+      <a class="case-row" href={`${base}case-studies/sync-pos-promo/`}>
+        <p class="case-meta">ruparupa · Product Manager · Cost efficiency</p>
+        <h3 class="case-title">Sync POS Promo</h3>
+        <p class="case-desc">Automating offline promotion synchronization to eliminate two hours of daily manual work for the Merchandising team.</p>
+        <span class="case-link">Read case study ›</span>
+      </a>
+      <a class="case-row" href={`${base}case-studies/brand-logo/`}>
+        <p class="case-meta">Qasir · Associate Product Manager · Product expansion</p>
+        <h3 class="case-title">Brand Logo</h3>
+        <p class="case-desc">Using revenue patterns and merchant interviews to prioritize receipt branding as a premium feature.</p>
+        <span class="case-link">Read case study ›</span>
+      </a>
     </div>
   </section>
 
   <section class="section note-section">
     <p>{publicSafetyNote}</p>
   </section>
+
+  <section class="contact-band">
+    <h2>Interested in discussing product work?</h2>
+    <div class="cta-row">
+      <a class="button primary" href={`mailto:${profile.email}`}>Email me</a>
+      <a class="button secondary" href={profile.linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const carousel = document.getElementById("hero-carousel");
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll(".hero-slide"));
+    const dots = Array.from(carousel.querySelectorAll(".hero-dot"));
+    const cta = document.getElementById("hero-cta");
+    const prev = document.getElementById("hero-prev");
+    const next = document.getElementById("hero-next");
+    const progressFill = document.getElementById("hero-progress-fill");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SLIDE_MS = 6000;
+    let current = 0;
+    let timer = null;
+
+    const slideData = slides.map((slide) => ({
+      label: slide.getAttribute("data-cta-label") || "",
+      href: slide.getAttribute("data-cta-href") || "",
+    }));
+
+    function restartProgress() {
+      if (!progressFill || reduceMotion) return;
+      progressFill.style.transition = "none";
+      progressFill.style.width = "0";
+      void progressFill.offsetWidth;
+      progressFill.style.transition = "width 6000ms linear";
+      progressFill.style.width = "100%";
+    }
+
+    function showSlide(index, restartTimer = true) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === current);
+        slide.setAttribute("aria-hidden", String(i !== current));
+      });
+      dots.forEach((dot, i) => dot.classList.toggle("is-active", i === current));
+      const data = slideData[current];
+      if (cta && data) {
+        cta.textContent = data.label;
+        cta.setAttribute("href", data.href);
+      }
+      if (restartTimer) startTimer();
+      restartProgress();
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (reduceMotion || document.hidden) return;
+      timer = window.setInterval(() => showSlide(current + 1), SLIDE_MS);
+    }
+
+    function stopTimer() {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    prev?.addEventListener("click", () => showSlide(current - 1));
+    next?.addEventListener("click", () => showSlide(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => showSlide(i)));
+
+    carousel.addEventListener("mouseenter", stopTimer);
+    carousel.addEventListener("mouseleave", startTimer);
+    carousel.addEventListener("focusin", stopTimer);
+    carousel.addEventListener("focusout", startTimer);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
+
+    showSlide(0);
+  }
+</script>
