@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { profile, publicSafetyNote } from "../../data/profile";
+
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const pageTitle = `StreetFluent | ${profile.name}`;
+const pageDescription =
+  "Case study about StreetFluent, a translator-first app for learning Chinese in Beijing that works without a VPN.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <article class="case-study">
+    <header class="case-hero">
+      <a class="back-link" href={base}>Back to portfolio</a>
+      <p class="eyebrow">StreetFluent · Founder · Solve my own problem</p>
+      <h1>StreetFluent</h1>
+      <p class="lead">A translator-first app for learning Chinese in Beijing, where Google Translate needs a VPN and new words are forgotten in days.</p>
+      <div class="cta-row">
+        <a class="button secondary" href="https://streetfluent-d6a.pages.dev" target="_blank" rel="noreferrer">Try the live app</a>
+      </div>
+    </header>
+
+    <section class="content-section" id="full-story">
+      <h2>Context</h2>
+      <p>
+        I am a basic Chinese learner, around HSK 3, living in Beijing on exchange at Tsinghua. I need Chinese every day to order food, shop, travel, and talk to people, but almost no one around me speaks English.
+      </p>
+      <p>
+        StreetFluent started in November 2026 as a personal tool first. It is a live PWA translator, Chinese Simplified first with English as the base. I built and shipped it as Founder, using AI tools to move faster, and I use it myself every day.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>The Problem</h2>
+      <p>
+        Three things kept getting in the way of learning Chinese in Beijing. First, Google Translate needs a VPN here, so it is not there when I need it most. Second, I forgot newly translated words within a few days, because translating alone does not make a word stick. Third, most language apps teach set vocabulary that has little to do with my day, so the words I learn are not the words I need.
+      </p>
+      <p>
+        The gap was simple: translation and learning were two separate tools. I needed one loop where the words I actually use in real life become the words I practice.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>My Role</h2>
+      <p>As Founder, I owned the product end to end:</p>
+      <ul>
+        <li>Defined the problem from my own daily use in Beijing.</li>
+        <li>Decided what to build first: translate, then save, then practice.</li>
+        <li>Built and shipped the app, using AI tools to move faster.</li>
+        <li>Tested it live in Beijing and fixed what broke in real use.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Working Process</h2>
+      <p>
+        I started with the moment that happens most: I need to say something in Chinese right now. So translation came first, by typing, photo, or voice. Each translation then auto-saves as a new word, so I do not have to remember to save it.
+      </p>
+      <p>
+        Practice follows from those saved words. The app uses AI spaced practice: a word needs 5 correct reviews to move from New to Mastered. A session is now 20 questions, in random order, with no duplicate question for the same word. When I have no translation to do, the app suggests related words based on my occupation and daily life.
+      </p>
+      <p>
+        Hosting was a real constraint, not a detail. Vercel was blocked in mainland China, so I moved the live site to Cloudflare Pages. The site then loaded in Beijing Chrome without a VPN, which I confirmed live. Tapping a word for its meaning uses a local dictionary, so that also works without a VPN and without extra cost.
+      </p>
+      <p>
+        I kept iterating after launch from live testing. In late November I fixed practice so it never lands on "No words ready" after a skip, made sure a session is only counted once, and added a fallback so practice still works with template questions when the AI is down.
+      </p>
+    </section>
+
+    <section class="content-section outcome-band">
+      <h2>Outcome</h2>
+      <div class="outcome-grid">
+        <div>
+          <strong>Live without a VPN</strong>
+          <p>
+            Loads in Beijing Chrome without a VPN on Cloudflare Pages, after Vercel was blocked in mainland China.
+          </p>
+        </div>
+        <div>
+          <strong>30+ early users</strong>
+          <p>
+            Early active users among international students in Beijing, using the app for daily life, not just a demo.
+          </p>
+        </div>
+        <div>
+          <strong>Closed learning loop</strong>
+          <p>
+            Translate by typing, photo, or voice, auto-save as a new word, then AI spaced practice until 5 correct reviews move it to Mastered.
+          </p>
+        </div>
+      </div>
+      <p>
+        Verified live on November 21, 2026: multi-sentence translation, grammar, and line breaks, plus the My Words speaker in Chinese without a VPN.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>What I Learned</h2>
+      <p>
+        Shipping under a hard constraint forces simpler choices. "Works in Beijing without a VPN" was not a feature, it was the test for whether the app was usable at all. That pushed me to Cloudflare Pages and to a local dictionary, instead of adding more features first.
+      </p>
+      <p>
+        I also learned that learning only sticks if practice follows translation. A translator that forgets what you translated is a tool you use once. The loop only works when the word you just needed becomes the word you practice tomorrow.
+      </p>
+      <p>
+        Finally, small early use beats big launch claims. Thirty-plus real users in Beijing, plus my own daily use, told me more about what to fix than any plan could. The practice fixes in late November all came from that live use.
+      </p>
+    </section>
+
+    <section class="content-section note-section">
+      <p>{publicSafetyNote}</p>
+    </section>
+
+    <section class="contact-band">
+      <h2>Interested in discussing product work?</h2>
+      <div class="cta-row">
+        <a class="button primary" href={`mailto:${profile.email}`}>Email me</a>
+        <a class="button secondary" href={profile.linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
