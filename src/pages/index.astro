@@ -169,6 +169,8 @@ const slides = [
     const SLIDE_MS = 6000;
     let current = 0;
     let timer = null;
+    let remaining = SLIDE_MS;
+    let startedAt = 0;
 
     const slideData = slides.map((slide) => ({
       label: slide.getAttribute("data-cta-label") || "",
@@ -177,11 +179,9 @@ const slides = [
 
     function restartProgress() {
       if (!progressFill || reduceMotion) return;
-      progressFill.style.transition = "none";
-      progressFill.style.width = "0";
+      progressFill.style.animation = "none";
       void progressFill.offsetWidth;
-      progressFill.style.transition = "width 6000ms linear";
-      progressFill.style.width = "100%";
+      progressFill.style.animation = "";
     }
 
     function showSlide(index, restartTimer = true) {
@@ -196,34 +196,51 @@ const slides = [
         cta.textContent = data.label;
         cta.setAttribute("href", data.href);
       }
-      if (restartTimer) startTimer();
+      remaining = SLIDE_MS;
       restartProgress();
+      if (restartTimer) startTimer();
     }
 
     function startTimer() {
       stopTimer();
-      if (reduceMotion || document.hidden) return;
-      timer = window.setInterval(() => showSlide(current + 1), SLIDE_MS);
+      if (reduceMotion || document.hidden || carousel.classList.contains("is-paused")) return;
+      startedAt = Date.now();
+      timer = window.setTimeout(() => showSlide(current + 1), remaining);
     }
 
     function stopTimer() {
       if (timer !== null) {
-        window.clearInterval(timer);
+        window.clearTimeout(timer);
         timer = null;
       }
+    }
+
+    function pauseTimer() {
+      if (timer !== null) {
+        remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        stopTimer();
+      }
+      carousel.classList.add("is-paused");
+    }
+
+    function resumeTimer() {
+      carousel.classList.remove("is-paused");
+      startTimer();
     }
 
     prev?.addEventListener("click", () => showSlide(current - 1));
     next?.addEventListener("click", () => showSlide(current + 1));
     dots.forEach((dot, i) => dot.addEventListener("click", () => showSlide(i)));
 
-    carousel.addEventListener("mouseenter", stopTimer);
-    carousel.addEventListener("mouseleave", startTimer);
-    carousel.addEventListener("focusin", stopTimer);
-    carousel.addEventListener("focusout", startTimer);
+    carousel.addEventListener("mouseenter", pauseTimer);
+    carousel.addEventListener("mouseleave", resumeTimer);
+    carousel.addEventListener("focusin", pauseTimer);
+    carousel.addEventListener("focusout", (event) => {
+      if (!carousel.contains(event.relatedTarget)) resumeTimer();
+    });
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopTimer();
-      else startTimer();
+      if (document.hidden) pauseTimer();
+      else resumeTimer();
     });
 
     showSlide(0);
